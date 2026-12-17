@@ -49,7 +49,7 @@ const LEVEL = {
     5: (glitchH) => Math.floor(map(glitchH, 0, 1, 20, 85, true)),
   },
   barDecay: { 3: 0.030, 4: 0.026, 5: 0.032 },
-  barFallStep: { 3: 0.12, 4: 0.10, 5: 0.12 },
+  barFallStep: { 3: 0, 4: 0, 5: 0 },
   barMaxDrop: { 3: 18, 4: 16, 5: 22 },
   shimmerSpeed: { 3: 0.055, 4: 0.055, 5: 0.11 },
   speckCount: {
@@ -281,9 +281,9 @@ function randomizeBarGeometry(b) {
     w = s * lerp(0.85, 1.15, hash01(b.seed + 61));
     h = s * lerp(0.85, 1.15, hash01(b.seed + 71));
   }
-  b.w = snap(w, 2);
+  b.w = width;
   b.h = snap(h, 2);
-  b.x = snap((width - b.w) * hash01(b.seed + 81), 2);
+  b.x = 0;
   b.y = snap((height - b.h) * hash01(b.seed + 91), 2);
   b.baseY = b.y;
   b.fall = 0;
